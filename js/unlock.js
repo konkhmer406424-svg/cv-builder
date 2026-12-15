@@ -1,4 +1,4 @@
-/* unlock.js — Payment gate: unlock check (code + name, 30 days) */
+/* unlock.js — Payment gate: unlock check (code + name, lifetime) */
 
 try{ localStorage.removeItem(OLD_UNLOCK_STORAGE_KEY); }catch(e){}
 
@@ -16,23 +16,20 @@ function readUnlock(){
     return (d && typeof d === 'object') ? d : null;
   }catch(e){ return null; }
 }
-// Unlocked ONLY if a valid code is stored, it has not expired, AND the
+// Unlocked ONLY if a valid code is stored AND the
 // current "Full Name" field matches the name the code was bound to.
 // Changing the name therefore locks the download again.
 function isUnlocked(){
   const d = readUnlock();
-  if(!d || !d.code || !d.name || !d.expiresAt) return false;
-  if(Date.now() >= d.expiresAt) return false;
+  if(!d || !d.code || !d.name) return false;   // no expiry: pay once, use forever
   return normName(d.name) === normName(state.fullName);
 }
 function setUnlocked(code, name){
   try{
-    const expiresAt = Date.now() + UNLOCK_DAYS * 24 * 60 * 60 * 1000;
     localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({
       code: (code || '').toString().trim(),
       name: (name || '').toString().trim(),
-      unlockedAt: Date.now(),
-      expiresAt
+      unlockedAt: Date.now()
     }));
   }catch(e){}
   render();
@@ -41,7 +38,7 @@ function clearUnlocked(){
   try{ localStorage.removeItem(UNLOCK_STORAGE_KEY); }catch(e){}
   render();
 }
-// Asks the server whether the stored code + name are still valid (30-day limit, name match).
+// Asks the server whether the stored code + name are still valid (name match, no expiry).
 // Returns 'ok' | 'denied' | 'offline'.
 async function verifyUnlockOnServer(d){
   try{

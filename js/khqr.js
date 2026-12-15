@@ -150,7 +150,7 @@ $('unlockSubmitBtn').addEventListener('click', async ()=>{
       } else if(data.reason === 'missing_name'){
         $('unlockError').textContent = 'សូមវាយ "ឈ្មោះពេញ" នៅផ្នែកខាងលើជាមុនសិន / Please enter your Full Name above first';
       } else if(data.reason === 'expired'){
-        $('unlockError').textContent = 'Code នេះផុតកំណត់ 30 ថ្ងៃហើយ / This code has expired (30 days)';
+        $('unlockError').textContent = 'Code នេះផុតកំណត់ហើយ / This code has expired';
       } else if(data.reason === 'missing_code'){
         $('unlockError').textContent = 'សូមវាយ Unlock Code / Please enter a code';
       } else {

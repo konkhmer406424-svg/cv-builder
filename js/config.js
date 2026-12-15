@@ -11,7 +11,7 @@ const UNLOCK_STORAGE_KEY = 'cvBuilderUnlocked_v2'; // v2: unlock is now bound to
 const OLD_UNLOCK_STORAGE_KEY = 'cvBuilderUnlocked_v1'; // old flag (not tied to any code/name) — discarded
 const PENDING_NAME_KEY = 'cvBuilderPendingName_v1';
 const PRICE_USD = 1.99;   // price shown in the pay modal AND sent to Apps Script (createPayment). Keep the Apps Script amount check in sync!
-const UNLOCK_DAYS = 30;
+// Pay once, use forever: unlock has no expiry (no UNLOCK_DAYS any more).
 const PENDING_MD5_KEY = 'cvBuilderPendingMd5_v1';
 const POLL_INTERVAL_MS = 3000;
 const POLL_MAX_TRIES = 180; // ~9 minutes — KHQR codes expire around 10 minutes
