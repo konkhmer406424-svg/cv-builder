@@ -3,7 +3,7 @@
    - Google Fonts: cached after first load.
    - Payment / AI / Apps Script calls are never touched.
    When you add or rename a file, add it to PRECACHE and bump CACHE ("cv-builder-v2", ...). */
-const CACHE = 'cv-builder-v2';
+const CACHE = 'cv-builder-v3';
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/base.css', 'css/preview.css', 'css/templates-en.css', 'css/templates-kh.css', 'css/responsive.css', 'css/components.css',
