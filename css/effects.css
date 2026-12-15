@@ -1,0 +1,47 @@
+/* effects.css — small motion effects borrowed from the Wedding Invitation builder (wib-edit.js).
+   Motion only answers an action or draws attention to the one thing that matters (Pay button).
+   Everything is switched off for people who prefer reduced motion. */
+
+/* 1) Press feedback on buttons (from the wib switch/button :active feel) */
+.print-btn,.add-btn{transition:background .18s ease,transform .12s ease,box-shadow .2s ease;}
+.print-btn:active,.add-btn:active{transform:scale(.97);}
+
+/* 2) Ring pulse on the Generate Payment QR button while it is idle (from wibChipRing) */
+@keyframes cvRing{
+  0%{box-shadow:0 0 0 0 rgba(138,90,59,.55);}
+  70%{box-shadow:0 0 0 12px rgba(138,90,59,0);}
+  100%{box-shadow:0 0 0 0 rgba(138,90,59,0);}
+}
+#genQrBtn:not(:disabled){animation:cvRing 2s ease-out infinite;}
+#genQrBtn:disabled{animation:none;opacity:.75;cursor:progress;}
+
+/* 3) Pay window pops in when it opens (display none -> flex restarts the animation) */
+@keyframes cvFade{from{opacity:0;}to{opacity:1;}}
+@keyframes cvPop{from{opacity:0;transform:translateY(10px) scale(.96);}to{opacity:1;transform:none;}}
+#payModalOverlay,#downloadChoiceOverlay{animation:cvFade .18s ease-out;}
+#payModalOverlay>div,#downloadChoiceOverlay>div{animation:cvPop .24s cubic-bezier(.2,.8,.3,1);}
+#payStepQr,#payStepSuccess{animation:cvPop .24s cubic-bezier(.2,.8,.3,1);}
+
+/* 4) Waiting dots after the QR status text, so people know the page is still checking */
+@keyframes cvDots{0%,20%{opacity:.2;}50%{opacity:1;}100%{opacity:.2;}}
+#qrStatusText.cv-wait::after{content:' ●●●';letter-spacing:2px;font-size:8px;animation:cvDots 1.2s ease-in-out infinite;}
+
+/* 5) Toast (from .wib-toast): slides in from the top edge, safe area aware */
+.cv-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-14px);
+  z-index:1200;max-width:min(92vw,420px);padding:9px 16px;border-radius:999px;background:#2f6b45;color:#fff;
+  font:600 13px/1.6 -apple-system,'Noto Sans Khmer',sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
+.cv-toast.show{opacity:1;transform:translate(-50%,0);}
+.cv-toast.err{background:#a33;}
+
+/* 6) Flash outline on a field that needs attention (from .wib-flash) */
+.cv-flash{outline:3px solid var(--accent,#8a5a3b);outline-offset:3px;border-radius:6px;animation:cvShake .4s ease;}
+@keyframes cvShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+
+@media (prefers-reduced-motion:reduce){
+  #genQrBtn:not(:disabled),#payModalOverlay,#downloadChoiceOverlay,#payModalOverlay>div,#downloadChoiceOverlay>div,
+  #payStepQr,#payStepSuccess,#qrStatusText.cv-wait::after,.cv-flash{animation:none;}
+  .cv-toast,.print-btn,.add-btn{transition:none;}
+  .print-btn:active,.add-btn:active{transform:none;}
+}
+@media print{.cv-toast{display:none!important;}}
