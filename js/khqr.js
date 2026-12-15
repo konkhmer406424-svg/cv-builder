@@ -14,6 +14,7 @@ async function generateQr(){
   if(!rawName){
     $('abaPayError').textContent = 'សូមវាយ "ឈ្មោះពេញ" នៅផ្នែកខាងលើជាមុនសិន / Please enter your Full Name above first';
     $('abaPayError').style.display = 'block';
+    if(window.cvFlash){ hidePayModal(); window.cvFlash($('fullName')); window.cvToast && window.cvToast('សូមវាយ "ឈ្មោះពេញ" ជាមុនសិន / Enter your Full Name first', true); }
     $('genQrBtn').disabled = false;
     $('genQrBtn').textContent = 'បង្កើត KHQR ទូទាត់ / Generate Payment QR';
     return;
@@ -69,6 +70,7 @@ $('copyCodeBtn').addEventListener('click', async ()=>{
   }
   const original = '📋 ចម្លង Code / Copy code';
   btn.textContent = ok ? '✓ បានចម្លង / Copied' : 'សូមចុចលើ code ហើយចម្លងដោយដៃ / Please copy the code manually';
+  if(ok && window.cvToast) window.cvToast('✓ បានចម្លង Code / Code copied');
   setTimeout(()=>{ btn.textContent = original; }, 2000);
 });
 
@@ -84,6 +86,7 @@ function pollPaymentStatus(md5, triesLeft){
         setUnlocked(data.code, paidName || (state.fullName || '').trim());
         $('successCodeText').textContent = data.code || '----';
         showPayStep('success');
+        if(window.cvToast) window.cvToast('✓ ការទូទាត់ជោគជ័យ / Payment confirmed');
         return;
       }
       if(data.status === 'expired' || triesLeft <= 0){
