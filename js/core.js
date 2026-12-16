@@ -21,7 +21,8 @@ let state = {
   certifications: '',
   interests: '',
   refs: [{name:'',role:'',contact:''}],
-  custom: []
+  custom: [],
+  est: {}
 };
 
 const $ = id => document.getElementById(id);

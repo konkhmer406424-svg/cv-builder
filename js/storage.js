@@ -10,7 +10,8 @@ function blankState(){
     edu:[{degree:'',school:'',dates:''}],
     skills:'', languages:'', certifications:'', interests:'',
     refs:[{name:'',role:'',contact:''}],
-    custom:[]
+    custom:[],
+    est:{}
   };
 }
 
