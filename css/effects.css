@@ -45,3 +45,22 @@
   .print-btn:active,.add-btn:active{transform:none;}
 }
 @media print{.cv-toast{display:none!important;}}
+
+/* ---- style toolbar on the preview (js/toolbar.js) ---- */
+#resume .est-sel{outline:2px dashed var(--accent,#8a5a3b);outline-offset:2px;cursor:pointer;}
+#resume .est-hide{opacity:.25;}
+#resume .head-text>*,#resume .block h3,#resume .summary,#resume .item-role,#resume .item-sub,#resume .letter-body p{cursor:pointer;}
+.est-bar{position:fixed;z-index:1100;display:none;gap:2px;padding:4px;border-radius:12px;background:#2b2118;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);flex-wrap:wrap;max-width:calc(100vw - 8px);box-sizing:border-box;
+  animation:cvPop .16s ease-out;}
+.est-bar button{min-width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:15px;cursor:pointer;padding:0 4px;
+  transition:background .15s ease;}
+.est-bar button:hover,.est-bar button:focus-visible{background:rgba(255,255,255,.16);}
+.est-bar button:active{background:rgba(255,255,255,.3);}
+.est-bar input[type=color]{width:34px;height:34px;border:0;padding:3px;background:transparent;cursor:pointer;}
+@media print{
+  #resume .est-sel{outline:none!important;}
+  #resume .est-hide{display:none!important;}
+  .est-bar{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){.est-bar{animation:none;}.est-bar button{transition:none;}}
